@@ -86,7 +86,7 @@
                 <h2>Indicadores gerais</h2>
                 <p>Resumo das informações da plataforma</p>
             </div>
-            <span class="demo-label">PRÉVIA VISUAL</span>
+            <span class="demo-label">DADOS EM TEMPO REAL</span>
         </section>
 
         <section class="metrics-grid">
@@ -96,7 +96,7 @@
                     <span>Participantes</span>
                     <span class="metric-icon blue">♙</span>
                 </div>
-                <strong class="metric-value">128</strong>
+                <strong class="metric-value" id="total-participantes">—</strong>
                 <small>Total de cadastrados</small>
             </article>
 
@@ -105,7 +105,7 @@
                     <span>Eventos</span>
                     <span class="metric-icon purple">▣</span>
                 </div>
-                <strong class="metric-value">12</strong>
+                <strong class="metric-value" id="total-eventos">—</strong>
                 <small>Eventos cadastrados</small>
             </article>
 
@@ -114,7 +114,7 @@
                     <span>Inscrições confirmadas</span>
                     <span class="metric-icon green">✓</span>
                 </div>
-                <strong class="metric-value">86</strong>
+                <strong class="metric-value" id="total-confirmadas">—</strong>
                 <small>Participações confirmadas</small>
             </article>
 
@@ -123,8 +123,8 @@
                     <span>Vagas disponíveis</span>
                     <span class="metric-icon orange">⌑</span>
                 </div>
-                <strong class="metric-value">154</strong>
-                <small>Disponibilidade total</small>
+                <strong class="metric-value" id="total-vagas">—</strong>
+                <small>Vagas em eventos abertos</small>
             </article>
 
         </section>
@@ -140,44 +140,8 @@
                     <a href="#" class="text-link" data-page="Eventos">Ver eventos →</a>
                 </div>
 
-                <div class="event-list">
-
-                    <div class="event-item">
-                        <div class="date-box">
-                            <strong>12</strong>
-                            <span>FEV</span>
-                        </div>
-                        <div class="event-info">
-                            <strong>Treinamento IA</strong>
-                            <span>08:00 – 18:00</span>
-                        </div>
-                        <span class="event-status open">Aberto</span>
-                    </div>
-
-                    <div class="event-item">
-                        <div class="date-box">
-                            <strong>12</strong>
-                            <span>MAR</span>
-                        </div>
-                        <div class="event-info">
-                            <strong>Treinamento Banco de Dados</strong>
-                            <span>08:00 – 18:00</span>
-                        </div>
-                        <span class="event-status open">Aberto</span>
-                    </div>
-
-                    <div class="event-item">
-                        <div class="date-box">
-                            <strong>12</strong>
-                            <span>ABR</span>
-                        </div>
-                        <div class="event-info">
-                            <strong>Engenharia de Software</strong>
-                            <span>08:00 – 18:00</span>
-                        </div>
-                        <span class="event-status open">Aberto</span>
-                    </div>
-
+                <div class="event-list" id="lista-proximos-eventos">
+                    <!-- Os eventos serão carregados pela API -->
                 </div>
             </article>
 
@@ -195,7 +159,7 @@
                         <strong>Eventos abertos</strong>
                         <small>Disponíveis para inscrição</small>
                     </div>
-                    <b>8</b>
+                    <b id="eventos-abertos">—</b>
                 </div>
 
                 <div class="summary-item">
@@ -204,7 +168,7 @@
                         <strong>Eventos planejados</strong>
                         <small>Aguardando abertura</small>
                     </div>
-                    <b>3</b>
+                    <b id="eventos-planejados">—</b>
                 </div>
 
                 <div class="summary-item">
@@ -213,7 +177,16 @@
                         <strong>Eventos encerrados</strong>
                         <small>Inscrições finalizadas</small>
                     </div>
-                    <b>1</b>
+                    <b id="eventos-encerrados">—</b>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-indicator"></span>
+                    <div>
+                        <strong>Eventos cancelados</strong>
+                        <small>Eventos não realizados</small>
+                    </div>
+                    <b id="eventos-cancelados">—</b>
                 </div>
 
                 <a href="/docs" target="_blank" class="api-button">
