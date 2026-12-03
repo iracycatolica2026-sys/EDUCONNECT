@@ -1,4 +1,3 @@
-
 -- ==========================================================
 -- PROJETO: EDUCONNECT
 -- SCRIPT DE CRIACAO E INICIALIZACAO DO BANCO DE DADOS
@@ -129,7 +128,7 @@ COLLATE=utf8mb4_general_ci;
 INSERT INTO participante
     (id_participante, nome, email)
 VALUES
-    (101, 'Marina Lopes', 'mariana@gmail.com'),
+    (101, 'Marina Lopes', 'marina@gmail.com'),
     (102, 'Rafael Nunes', 'rafael@gmail.com'),
     (103, 'Sofia Prado', 'sofia@gmail.com');
 
@@ -152,7 +151,17 @@ VALUES
 
     (3, 'Treinamento Engenharia de Software',
      '2027-04-12 08:00:00', '2027-04-22 18:00:00',
-     60, 'ABERTO');
+     60, 'ABERTO'),
+
+    -- Evento com UMA vaga: serve para demonstrar a regra da ultima vaga
+    (4, 'Workshop Ultima Vaga',
+     '2027-05-10 09:00:00', '2027-05-10 17:00:00',
+     1, 'ABERTO'),
+
+    -- Evento PLANEJADO: serve para demonstrar PATCH /eventos/5/abrir
+    (5, 'Palestra de Seguranca da Informacao',
+     '2027-06-15 19:00:00', '2027-06-15 21:00:00',
+     40, 'PLANEJADO');
 
 
 -- ==========================================================

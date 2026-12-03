@@ -31,10 +31,10 @@ def listar_participantes():
 
         return cursor.fetchall()
 
-    except Exception as erro:
+    except Exception:
         raise HTTPException(
             status_code=500,
-            detail=f"Erro ao consultar participantes: {erro}"
+            detail="Erro interno ao consultar participantes."
         )
 
     finally:
@@ -80,13 +80,13 @@ def cadastrar_participante(participante: ParticipanteEntrada):
             detail="Este e-mail já está cadastrado."
         )
 
-    except Exception as erro:
+    except Exception:
         if conexao is not None:
             conexao.rollback()
 
         raise HTTPException(
             status_code=500,
-            detail=f"Erro ao cadastrar participante: {erro}"
+            detail="Erro interno ao cadastrar participante."
         )
 
     finally:

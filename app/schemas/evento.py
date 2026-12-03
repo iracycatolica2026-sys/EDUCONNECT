@@ -1,10 +1,12 @@
-
 from pydantic import BaseModel, Field
 from datetime import datetime
 from typing import Literal
 
 
-# Estrutura e validação dos dados de eventos
+# Estrutura e validação dos dados de eventos.
+# Um evento nasce PLANEJADO (padrão) ou já ABERTO. As situações
+# ENCERRADO e CANCELADO só são alcançadas pelos fluxos próprios
+# (PATCH /eventos/{id}/encerrar e PATCH /eventos/{id}/cancelar).
 class EventoEntrada(BaseModel):
 
     titulo: str = Field(
@@ -20,9 +22,4 @@ class EventoEntrada(BaseModel):
         gt=0
     )
 
-    situacao: Literal[
-        "PLANEJADO",
-        "ABERTO",
-        "ENCERRADO",
-        "CANCELADO"
-    ]
+    situacao: Literal["PLANEJADO", "ABERTO"] = "PLANEJADO"

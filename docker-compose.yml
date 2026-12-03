@@ -1,9 +1,9 @@
-
 services:
   mysql:
     image: mysql:8.0
     container_name: educonnect_mysql
     restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: educonnect
@@ -15,10 +15,13 @@ services:
       - mysql_data:/var/lib/mysql
       - ./script_educonnect.sql:/docker-entrypoint-initdb.d/01-educonnect.sql:ro
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}"]
-      interval: 10s
+      # TCP (127.0.0.1) so passa quando o servidor definitivo esta de pe,
+      # depois de executados os scripts de /docker-entrypoint-initdb.d.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
+      start_period: 30s
 
   api:
     build: .

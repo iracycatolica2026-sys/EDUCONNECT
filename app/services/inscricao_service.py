@@ -1,4 +1,6 @@
 
+from mysql.connector import IntegrityError
+
 from app.database import conectar_banco
 
 
@@ -101,6 +103,17 @@ class InscricaoService:
                 "id_evento": id_evento,
                 "situacao": "CONFIRMADA"
             }
+
+        except IntegrityError:
+            # Rede de seguranca: se o UNIQUE do banco barrar uma
+            # inscricao confirmada duplicada, a resposta e um conflito
+            # tratado (409) e nao um erro interno.
+            if conexao is not None:
+                conexao.rollback()
+
+            raise ValueError(
+                "Este participante já possui inscrição confirmada."
+            )
 
         except Exception:
             if conexao is not None:

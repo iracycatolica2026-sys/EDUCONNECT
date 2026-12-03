@@ -71,9 +71,7 @@ def cancelar_inscricao(id_inscricao: int):
             detail=str(erro)
         )
 
-    except Exception as erro:
-        print("ERRO AO CANCELAR INSCRIÇÃO:", repr(erro))
-
+    except Exception:
         raise HTTPException(
             status_code=500,
             detail="Erro interno ao cancelar inscrição."
