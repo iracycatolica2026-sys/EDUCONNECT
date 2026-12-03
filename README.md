@@ -84,7 +84,7 @@ docker compose up
 O arquivo [`educonnect_insomnia.json`](educonnect_insomnia.json) contém todas as rotas, organizadas em pastas, com exemplos de corpo prontos para teste.
 
 1. No Insomnia: **Application → Import** (ou *Import/Export*) e selecione `educonnect_insomnia.json`.
-2. A variável `base_url` já aponta para `http://localhost:8000` (ambiente *Base Environment*).
+2. Os endereços já apontam para `http://localhost:8000`; não é preciso configurar variáveis ou ambientes.
 3. Com a API no ar, execute as pastas em ordem. A pasta **05 – Demonstração: última vaga** mostra a regra principal do case passo a passo, e a pasta **06 – Cenários de erro** mostra as respostas `404`, `409`, `400` e `422`.
 
 ---
