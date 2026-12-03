@@ -1,14 +1,13 @@
 services:
   mysql:
     image: mysql:8.0
-    container_name: educonnect_mysql
     restart: unless-stopped
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-educonnect_root_2026}
       MYSQL_DATABASE: educonnect
       MYSQL_USER: educonnect_app
-      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-educonnect_app_2026}
     ports:
       - "3307:3306"
     volumes:
@@ -25,13 +24,12 @@ services:
 
   api:
     build: .
-    container_name: educonnect_api
     restart: unless-stopped
     environment:
       DB_HOST: mysql
       DB_PORT: 3306
       DB_USER: educonnect_app
-      DB_PASSWORD: ${DB_PASSWORD}
+      DB_PASSWORD: ${DB_PASSWORD:-educonnect_app_2026}
       DB_NAME: educonnect
     ports:
       - "8000:8000"
