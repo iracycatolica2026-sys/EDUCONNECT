@@ -9,25 +9,8 @@
       "parentId": null,
       "_type": "workspace",
       "name": "EduConnect API",
-      "description": "Collection de testes da API EduConnect (FastAPI + MySQL). Ajuste base_url no ambiente se necessario.",
+      "description": "Collection de testes da API EduConnect (FastAPI + MySQL). Todas as requisicoes apontam para http://localhost:8000.",
       "scope": "collection"
-    },
-    {
-      "_id": "env_educonnect_base",
-      "parentId": "wrk_educonnect",
-      "_type": "environment",
-      "name": "Base Environment",
-      "data": {
-        "base_url": "http://localhost:8000"
-      },
-      "dataPropertyOrder": {
-        "&": [
-          "base_url"
-        ]
-      },
-      "color": null,
-      "isPrivate": false,
-      "metaSortKey": 1
     },
     {
       "_id": "fld_educonnect_saude",
@@ -46,7 +29,7 @@
       "name": "GET / - API no ar",
       "description": "",
       "method": "GET",
-      "url": "{{ _.base_url }}/",
+      "url": "http://localhost:8000/",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -73,7 +56,7 @@
       "name": "Cadastrar participante",
       "description": "201 em caso de sucesso. E-mail repetido retorna 409.",
       "method": "POST",
-      "url": "{{ _.base_url }}/participantes/",
+      "url": "http://localhost:8000/participantes/",
       "parameters": [],
       "headers": [
         {
@@ -98,7 +81,7 @@
       "name": "Listar participantes",
       "description": "",
       "method": "GET",
-      "url": "{{ _.base_url }}/participantes/",
+      "url": "http://localhost:8000/participantes/",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -115,7 +98,7 @@
       "name": "Inscricoes de um participante",
       "description": "Troque 101 pelo id desejado.",
       "method": "GET",
-      "url": "{{ _.base_url }}/participantes/101/inscricoes",
+      "url": "http://localhost:8000/participantes/101/inscricoes",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -142,7 +125,7 @@
       "name": "Cadastrar evento (PLANEJADO)",
       "description": "situacao aceita apenas PLANEJADO (padrao) ou ABERTO.",
       "method": "POST",
-      "url": "{{ _.base_url }}/eventos/",
+      "url": "http://localhost:8000/eventos/",
       "parameters": [],
       "headers": [
         {
@@ -167,7 +150,7 @@
       "name": "Listar todos os eventos",
       "description": "",
       "method": "GET",
-      "url": "{{ _.base_url }}/eventos/",
+      "url": "http://localhost:8000/eventos/",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -184,7 +167,7 @@
       "name": "Listar eventos disponiveis (ABERTOS e com vaga)",
       "description": "",
       "method": "GET",
-      "url": "{{ _.base_url }}/eventos/disponiveis",
+      "url": "http://localhost:8000/eventos/disponiveis",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -201,7 +184,7 @@
       "name": "Abrir evento para inscricoes",
       "description": "PLANEJADO -> ABERTO. O evento 5 do script e PLANEJADO. Repetir retorna 409.",
       "method": "PATCH",
-      "url": "{{ _.base_url }}/eventos/5/abrir",
+      "url": "http://localhost:8000/eventos/5/abrir",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -218,7 +201,7 @@
       "name": "Encerrar evento",
       "description": "ABERTO -> ENCERRADO.",
       "method": "PATCH",
-      "url": "{{ _.base_url }}/eventos/3/encerrar",
+      "url": "http://localhost:8000/eventos/3/encerrar",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -235,7 +218,7 @@
       "name": "Cancelar evento",
       "description": "PLANEJADO/ABERTO -> CANCELADO. Usa o evento 6, criado pela requisição \"Cadastrar evento\" desta pasta (ajuste o id se necessário).",
       "method": "PATCH",
-      "url": "{{ _.base_url }}/eventos/6/cancelar",
+      "url": "http://localhost:8000/eventos/6/cancelar",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -252,7 +235,7 @@
       "name": "Participantes inscritos em um evento",
       "description": "Lista inscricoes CONFIRMADAS e CANCELADAS do evento.",
       "method": "GET",
-      "url": "{{ _.base_url }}/eventos/1/participantes",
+      "url": "http://localhost:8000/eventos/1/participantes",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -279,7 +262,7 @@
       "name": "Realizar inscricao",
       "description": "201 se confirmada. Repetir retorna 409 (sem duplicar).",
       "method": "POST",
-      "url": "{{ _.base_url }}/inscricoes/",
+      "url": "http://localhost:8000/inscricoes/",
       "parameters": [],
       "headers": [
         {
@@ -304,7 +287,7 @@
       "name": "Cancelar inscricao",
       "description": "Muda a situacao para CANCELADA e libera a vaga. Repetir retorna 409.",
       "method": "PATCH",
-      "url": "{{ _.base_url }}/inscricoes/1/cancelar",
+      "url": "http://localhost:8000/inscricoes/1/cancelar",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -331,7 +314,7 @@
       "name": "Capacidade: confirmados e vagas restantes por evento",
       "description": "",
       "method": "GET",
-      "url": "{{ _.base_url }}/relatorios/eventos/capacidade",
+      "url": "http://localhost:8000/relatorios/eventos/capacidade",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -348,7 +331,7 @@
       "name": "Eventos sem nenhuma inscricao",
       "description": "",
       "method": "GET",
-      "url": "{{ _.base_url }}/relatorios/eventos/sem-inscricoes",
+      "url": "http://localhost:8000/relatorios/eventos/sem-inscricoes",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -365,7 +348,7 @@
       "name": "Participantes em mais de um evento",
       "description": "",
       "method": "GET",
-      "url": "{{ _.base_url }}/relatorios/participantes/multiplos-eventos",
+      "url": "http://localhost:8000/relatorios/participantes/multiplos-eventos",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -382,7 +365,7 @@
       "name": "Eventos com capacidade esgotada",
       "description": "",
       "method": "GET",
-      "url": "{{ _.base_url }}/relatorios/eventos/capacidade-esgotada",
+      "url": "http://localhost:8000/relatorios/eventos/capacidade-esgotada",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -409,7 +392,7 @@
       "name": "1) Participante 101 pega a ultima vaga do evento 4",
       "description": "Esperado: 201.",
       "method": "POST",
-      "url": "{{ _.base_url }}/inscricoes/",
+      "url": "http://localhost:8000/inscricoes/",
       "parameters": [],
       "headers": [
         {
@@ -434,7 +417,7 @@
       "name": "2) Participante 102 tenta a mesma vaga",
       "description": "Esperado: 409 - Nao ha vagas disponiveis.",
       "method": "POST",
-      "url": "{{ _.base_url }}/inscricoes/",
+      "url": "http://localhost:8000/inscricoes/",
       "parameters": [],
       "headers": [
         {
@@ -459,7 +442,7 @@
       "name": "3) Participante 101 repete a inscricao",
       "description": "Esperado: 409 - ja possui inscricao confirmada.",
       "method": "POST",
-      "url": "{{ _.base_url }}/inscricoes/",
+      "url": "http://localhost:8000/inscricoes/",
       "parameters": [],
       "headers": [
         {
@@ -484,7 +467,7 @@
       "name": "4) Evento 4 aparece como esgotado",
       "description": "",
       "method": "GET",
-      "url": "{{ _.base_url }}/relatorios/eventos/capacidade-esgotada",
+      "url": "http://localhost:8000/relatorios/eventos/capacidade-esgotada",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -501,7 +484,7 @@
       "name": "5) Cancelar a inscricao do participante 101 (ver id em /eventos/4/participantes)",
       "description": "Ajuste o id da inscricao conforme o retorno do passo 1.",
       "method": "PATCH",
-      "url": "{{ _.base_url }}/inscricoes/4/cancelar",
+      "url": "http://localhost:8000/inscricoes/4/cancelar",
       "parameters": [],
       "headers": [],
       "authentication": {},
@@ -518,7 +501,7 @@
       "name": "6) Participante 102 consegue a vaga liberada",
       "description": "Esperado: 201.",
       "method": "POST",
-      "url": "{{ _.base_url }}/inscricoes/",
+      "url": "http://localhost:8000/inscricoes/",
       "parameters": [],
       "headers": [
         {
@@ -553,7 +536,7 @@
       "name": "Inscricao em evento PLANEJADO (409)",
       "description": "Somente eventos ABERTOS recebem inscricoes. Antes de abrir o evento 5.",
       "method": "POST",
-      "url": "{{ _.base_url }}/inscricoes/",
+      "url": "http://localhost:8000/inscricoes/",
       "parameters": [],
       "headers": [
         {
@@ -578,7 +561,7 @@
       "name": "Participante inexistente (404)",
       "description": "",
       "method": "POST",
-      "url": "{{ _.base_url }}/inscricoes/",
+      "url": "http://localhost:8000/inscricoes/",
       "parameters": [],
       "headers": [
         {
@@ -603,7 +586,7 @@
       "name": "Evento inexistente (404)",
       "description": "",
       "method": "POST",
-      "url": "{{ _.base_url }}/inscricoes/",
+      "url": "http://localhost:8000/inscricoes/",
       "parameters": [],
       "headers": [
         {
@@ -628,7 +611,7 @@
       "name": "Dados invalidos (422)",
       "description": "",
       "method": "POST",
-      "url": "{{ _.base_url }}/inscricoes/",
+      "url": "http://localhost:8000/inscricoes/",
       "parameters": [],
       "headers": [
         {
@@ -653,7 +636,7 @@
       "name": "E-mail duplicado (409)",
       "description": "",
       "method": "POST",
-      "url": "{{ _.base_url }}/participantes/",
+      "url": "http://localhost:8000/participantes/",
       "parameters": [],
       "headers": [
         {
@@ -678,7 +661,7 @@
       "name": "Evento com datas invertidas (400)",
       "description": "",
       "method": "POST",
-      "url": "{{ _.base_url }}/eventos/",
+      "url": "http://localhost:8000/eventos/",
       "parameters": [],
       "headers": [
         {
@@ -703,7 +686,7 @@
       "name": "Cancelar inscricao inexistente (404)",
       "description": "",
       "method": "PATCH",
-      "url": "{{ _.base_url }}/inscricoes/9999/cancelar",
+      "url": "http://localhost:8000/inscricoes/9999/cancelar",
       "parameters": [],
       "headers": [],
       "authentication": {},

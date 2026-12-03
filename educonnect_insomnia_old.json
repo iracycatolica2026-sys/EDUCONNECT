@@ -1,0 +1,717 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-03T12:49:57.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_educonnect",
+      "parentId": null,
+      "_type": "workspace",
+      "name": "EduConnect API",
+      "description": "Collection de testes da API EduConnect (FastAPI + MySQL). Ajuste base_url no ambiente se necessario.",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_educonnect_base",
+      "parentId": "wrk_educonnect",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8000"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_educonnect_saude",
+      "parentId": "wrk_educonnect",
+      "_type": "request_group",
+      "name": "00 - Saude da API",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_educonnect_01",
+      "parentId": "fld_educonnect_saude",
+      "_type": "request",
+      "name": "GET / - API no ar",
+      "description": "",
+      "method": "GET",
+      "url": "{{ _.base_url }}/",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 100,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "fld_educonnect_part",
+      "parentId": "wrk_educonnect",
+      "_type": "request_group",
+      "name": "01 - Participantes",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_educonnect_02",
+      "parentId": "fld_educonnect_part",
+      "_type": "request",
+      "name": "Cadastrar participante",
+      "description": "201 em caso de sucesso. E-mail repetido retorna 409.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/participantes/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 200,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Beatriz Souza\",\n  \"email\": \"ana.souza@gmail.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_03",
+      "parentId": "fld_educonnect_part",
+      "_type": "request",
+      "name": "Listar participantes",
+      "description": "",
+      "method": "GET",
+      "url": "{{ _.base_url }}/participantes/",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 300,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_educonnect_04",
+      "parentId": "fld_educonnect_part",
+      "_type": "request",
+      "name": "Inscricoes de um participante",
+      "description": "Troque 101 pelo id desejado.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/participantes/101/inscricoes",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 400,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "fld_educonnect_evt",
+      "parentId": "wrk_educonnect",
+      "_type": "request_group",
+      "name": "02 - Eventos",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_educonnect_05",
+      "parentId": "fld_educonnect_evt",
+      "_type": "request",
+      "name": "Cadastrar evento (PLANEJADO)",
+      "description": "situacao aceita apenas PLANEJADO (padrao) ou ABERTO.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/eventos/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 500,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Workshop de Modelagem de Dados\",\n  \"data_inicio\": \"2027-07-10T09:00:00\",\n  \"data_fim\": \"2027-07-10T17:00:00\",\n  \"capacidade_maxima\": 30,\n  \"situacao\": \"PLANEJADO\"\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_06",
+      "parentId": "fld_educonnect_evt",
+      "_type": "request",
+      "name": "Listar todos os eventos",
+      "description": "",
+      "method": "GET",
+      "url": "{{ _.base_url }}/eventos/",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 600,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_educonnect_07",
+      "parentId": "fld_educonnect_evt",
+      "_type": "request",
+      "name": "Listar eventos disponiveis (ABERTOS e com vaga)",
+      "description": "",
+      "method": "GET",
+      "url": "{{ _.base_url }}/eventos/disponiveis",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 700,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_educonnect_08",
+      "parentId": "fld_educonnect_evt",
+      "_type": "request",
+      "name": "Abrir evento para inscricoes",
+      "description": "PLANEJADO -> ABERTO. O evento 5 do script e PLANEJADO. Repetir retorna 409.",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/eventos/5/abrir",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 800,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_educonnect_09",
+      "parentId": "fld_educonnect_evt",
+      "_type": "request",
+      "name": "Encerrar evento",
+      "description": "ABERTO -> ENCERRADO.",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/eventos/3/encerrar",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 900,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_educonnect_10",
+      "parentId": "fld_educonnect_evt",
+      "_type": "request",
+      "name": "Cancelar evento",
+      "description": "PLANEJADO/ABERTO -> CANCELADO. Usa o evento 6, criado pela requisição \"Cadastrar evento\" desta pasta (ajuste o id se necessário).",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/eventos/6/cancelar",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 1000,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_educonnect_11",
+      "parentId": "fld_educonnect_evt",
+      "_type": "request",
+      "name": "Participantes inscritos em um evento",
+      "description": "Lista inscricoes CONFIRMADAS e CANCELADAS do evento.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/eventos/1/participantes",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 1100,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "fld_educonnect_insc",
+      "parentId": "wrk_educonnect",
+      "_type": "request_group",
+      "name": "03 - Inscricoes",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_educonnect_12",
+      "parentId": "fld_educonnect_insc",
+      "_type": "request",
+      "name": "Realizar inscricao",
+      "description": "201 se confirmada. Repetir retorna 409 (sem duplicar).",
+      "method": "POST",
+      "url": "{{ _.base_url }}/inscricoes/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1200,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id_participante\": 102,\n  \"id_evento\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_13",
+      "parentId": "fld_educonnect_insc",
+      "_type": "request",
+      "name": "Cancelar inscricao",
+      "description": "Muda a situacao para CANCELADA e libera a vaga. Repetir retorna 409.",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/inscricoes/1/cancelar",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 1300,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "fld_educonnect_rel",
+      "parentId": "wrk_educonnect",
+      "_type": "request_group",
+      "name": "04 - Relatorios",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 5
+    },
+    {
+      "_id": "req_educonnect_14",
+      "parentId": "fld_educonnect_rel",
+      "_type": "request",
+      "name": "Capacidade: confirmados e vagas restantes por evento",
+      "description": "",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/eventos/capacidade",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 1400,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_educonnect_15",
+      "parentId": "fld_educonnect_rel",
+      "_type": "request",
+      "name": "Eventos sem nenhuma inscricao",
+      "description": "",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/eventos/sem-inscricoes",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 1500,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_educonnect_16",
+      "parentId": "fld_educonnect_rel",
+      "_type": "request",
+      "name": "Participantes em mais de um evento",
+      "description": "",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/participantes/multiplos-eventos",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 1600,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_educonnect_17",
+      "parentId": "fld_educonnect_rel",
+      "_type": "request",
+      "name": "Eventos com capacidade esgotada",
+      "description": "",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/eventos/capacidade-esgotada",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 1700,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "fld_educonnect_demo",
+      "parentId": "wrk_educonnect",
+      "_type": "request_group",
+      "name": "05 - Demonstracao: ultima vaga",
+      "description": "Execute na ordem. O evento 4 tem 1 vaga: a 1a inscricao confirma e a 2a e recusada.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 6
+    },
+    {
+      "_id": "req_educonnect_18",
+      "parentId": "fld_educonnect_demo",
+      "_type": "request",
+      "name": "1) Participante 101 pega a ultima vaga do evento 4",
+      "description": "Esperado: 201.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/inscricoes/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1800,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id_participante\": 101,\n  \"id_evento\": 4\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_19",
+      "parentId": "fld_educonnect_demo",
+      "_type": "request",
+      "name": "2) Participante 102 tenta a mesma vaga",
+      "description": "Esperado: 409 - Nao ha vagas disponiveis.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/inscricoes/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1900,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id_participante\": 102,\n  \"id_evento\": 4\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_20",
+      "parentId": "fld_educonnect_demo",
+      "_type": "request",
+      "name": "3) Participante 101 repete a inscricao",
+      "description": "Esperado: 409 - ja possui inscricao confirmada.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/inscricoes/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2000,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id_participante\": 101,\n  \"id_evento\": 4\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_21",
+      "parentId": "fld_educonnect_demo",
+      "_type": "request",
+      "name": "4) Evento 4 aparece como esgotado",
+      "description": "",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/eventos/capacidade-esgotada",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 2100,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_educonnect_22",
+      "parentId": "fld_educonnect_demo",
+      "_type": "request",
+      "name": "5) Cancelar a inscricao do participante 101 (ver id em /eventos/4/participantes)",
+      "description": "Ajuste o id da inscricao conforme o retorno do passo 1.",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/inscricoes/4/cancelar",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 2200,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_educonnect_23",
+      "parentId": "fld_educonnect_demo",
+      "_type": "request",
+      "name": "6) Participante 102 consegue a vaga liberada",
+      "description": "Esperado: 201.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/inscricoes/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2300,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id_participante\": 102,\n  \"id_evento\": 4\n}"
+      }
+    },
+    {
+      "_id": "fld_educonnect_err",
+      "parentId": "wrk_educonnect",
+      "_type": "request_group",
+      "name": "06 - Cenarios de erro",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 7
+    },
+    {
+      "_id": "req_educonnect_24",
+      "parentId": "fld_educonnect_err",
+      "_type": "request",
+      "name": "Inscricao em evento PLANEJADO (409)",
+      "description": "Somente eventos ABERTOS recebem inscricoes. Antes de abrir o evento 5.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/inscricoes/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2400,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id_participante\": 101,\n  \"id_evento\": 5\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_25",
+      "parentId": "fld_educonnect_err",
+      "_type": "request",
+      "name": "Participante inexistente (404)",
+      "description": "",
+      "method": "POST",
+      "url": "{{ _.base_url }}/inscricoes/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2500,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id_participante\": 9999,\n  \"id_evento\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_26",
+      "parentId": "fld_educonnect_err",
+      "_type": "request",
+      "name": "Evento inexistente (404)",
+      "description": "",
+      "method": "POST",
+      "url": "{{ _.base_url }}/inscricoes/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2600,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id_participante\": 101,\n  \"id_evento\": 9999\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_27",
+      "parentId": "fld_educonnect_err",
+      "_type": "request",
+      "name": "Dados invalidos (422)",
+      "description": "",
+      "method": "POST",
+      "url": "{{ _.base_url }}/inscricoes/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2700,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id_participante\": 0,\n  \"id_evento\": -1\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_28",
+      "parentId": "fld_educonnect_err",
+      "_type": "request",
+      "name": "E-mail duplicado (409)",
+      "description": "",
+      "method": "POST",
+      "url": "{{ _.base_url }}/participantes/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2800,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Marina Lopes\",\n  \"email\": \"marina@gmail.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_29",
+      "parentId": "fld_educonnect_err",
+      "_type": "request",
+      "name": "Evento com datas invertidas (400)",
+      "description": "",
+      "method": "POST",
+      "url": "{{ _.base_url }}/eventos/",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2900,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Evento invalido\",\n  \"data_inicio\": \"2027-08-10T18:00:00\",\n  \"data_fim\": \"2027-08-10T09:00:00\",\n  \"capacidade_maxima\": 10\n}"
+      }
+    },
+    {
+      "_id": "req_educonnect_30",
+      "parentId": "fld_educonnect_err",
+      "_type": "request",
+      "name": "Cancelar inscricao inexistente (404)",
+      "description": "",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/inscricoes/9999/cancelar",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 3000,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    }
+  ]
+}
