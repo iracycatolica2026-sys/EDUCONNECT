@@ -230,7 +230,39 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Navegação visual existente
+    // Páginas do painel: nome no menu -> elemento da tela
+    const telas = {
+        "Visão geral": "view-visao-geral",
+        "Participantes": "view-participantes",
+        "Eventos": "view-eventos",
+        "Inscrições": "view-inscricoes",
+        "Relatórios": "view-relatorios"
+    };
+
+    // Exibe a tela escolhida e avisa os módulos para carregarem os dados
+    function mostrarPagina(page) {
+
+        Object.entries(telas).forEach(([nome, id]) => {
+            const tela = document.getElementById(id);
+            if (tela) tela.hidden = (nome !== page);
+        });
+
+        const breadcrumb = document.getElementById("breadcrumb");
+        if (breadcrumb) {
+            breadcrumb.textContent =
+                page === "Visão geral" ? "EduConnect / Painel" : `EduConnect / ${page}`;
+        }
+
+        if (page === "Visão geral") {
+            carregarPainel();
+        } else {
+            document.dispatchEvent(
+                new CustomEvent("educonnect:pagina", { detail: page })
+            );
+        }
+    }
+
+    // Navegação do menu
     const links = document.querySelectorAll("[data-page]");
     const pageTitle = document.querySelector(".topbar h1");
 
@@ -256,9 +288,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 pageTitle.textContent = page;
             }
 
-            if (page !== "Visão geral") {
-                alert(`O módulo "${page}" será implementado nas próximas etapas.`);
-            }
+            mostrarPagina(page);
         });
     });
 

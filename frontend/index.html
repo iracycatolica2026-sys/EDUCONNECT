@@ -7,6 +7,7 @@
     <title>EduConnect | Painel</title>
     <link rel="stylesheet" href="/static/css/style.css">
     <script src="/static/js/app.js" defer></script>
+    <script src="/static/js/modulos.js" defer></script>
 </head>
 <body>
 
@@ -59,7 +60,7 @@
 
         <header class="topbar">
             <div>
-                <span class="breadcrumb">EduConnect / Painel</span>
+                <span class="breadcrumb" id="breadcrumb">EduConnect / Painel</span>
                 <h1>Visão geral</h1>
             </div>
 
@@ -71,6 +72,8 @@
                 </div>
             </div>
         </header>
+
+        <div class="view" id="view-visao-geral">
 
         <section class="welcome">
             <div>
@@ -195,6 +198,15 @@
             </article>
 
         </section>
+
+        </div>
+
+        <div class="view" id="view-participantes" hidden></div>
+        <div class="view" id="view-eventos" hidden></div>
+        <div class="view" id="view-inscricoes" hidden></div>
+        <div class="view" id="view-relatorios" hidden></div>
+
+        <div class="toast-area" id="toast-area" aria-live="polite"></div>
 
         <footer class="footer">
             <span>EduConnect © 2026</span>
