@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect | Painel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>EduConnect</h2>
+                <span>Gestão acadêmica</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU PRINCIPAL</div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-page="Visão geral">
+                <span>▦</span> Visão geral
+            </a>
+            <a href="#" class="nav-link" data-page="Participantes">
+                <span>♙</span> Participantes
+            </a>
+            <a href="#" class="nav-link" data-page="Eventos">
+                <span>▣</span> Eventos
+            </a>
+            <a href="#" class="nav-link" data-page="Inscrições">
+                <span>☷</span> Inscrições
+            </a>
+            <a href="#" class="nav-link" data-page="Relatórios">
+                <span>▤</span> Relatórios
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Sistema ativo</strong>
+                    <small>EduConnect v1.0</small>
+                </div>
+            </div>
+            <a href="/docs" target="_blank" class="docs-link">
+                Documentação da API ↗
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">EduConnect / Painel</span>
+                <h1>Visão geral</h1>
+            </div>
+
+            <div class="user-area">
+                <div class="user-avatar">AD</div>
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <small>Gestor do sistema</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <span class="welcome-label">PAINEL DE CONTROLE</span>
+                <h2>Bem-vindo ao EduConnect</h2>
+                <p>Acompanhe os eventos acadêmicos e gerencie suas inscrições em um só lugar.</p>
+            </div>
+            <div class="welcome-decoration">E</div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <h2>Indicadores gerais</h2>
+                <p>Resumo das informações da plataforma</p>
+            </div>
+            <span class="demo-label">PRÉVIA VISUAL</span>
+        </section>
+
+        <section class="metrics-grid">
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>Participantes</span>
+                    <span class="metric-icon blue">♙</span>
+                </div>
+                <strong class="metric-value">128</strong>
+                <small>Total de cadastrados</small>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>Eventos</span>
+                    <span class="metric-icon purple">▣</span>
+                </div>
+                <strong class="metric-value">12</strong>
+                <small>Eventos cadastrados</small>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>Inscrições confirmadas</span>
+                    <span class="metric-icon green">✓</span>
+                </div>
+                <strong class="metric-value">86</strong>
+                <small>Participações confirmadas</small>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>Vagas disponíveis</span>
+                    <span class="metric-icon orange">⌑</span>
+                </div>
+                <strong class="metric-value">154</strong>
+                <small>Disponibilidade total</small>
+            </article>
+
+        </section>
+
+        <section class="content-grid">
+
+            <article class="panel events-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Próximos eventos</h2>
+                        <p>Acompanhe a programação acadêmica</p>
+                    </div>
+                    <a href="#" class="text-link" data-page="Eventos">Ver eventos →</a>
+                </div>
+
+                <div class="event-list">
+
+                    <div class="event-item">
+                        <div class="date-box">
+                            <strong>12</strong>
+                            <span>FEV</span>
+                        </div>
+                        <div class="event-info">
+                            <strong>Treinamento IA</strong>
+                            <span>08:00 – 18:00</span>
+                        </div>
+                        <span class="event-status open">Aberto</span>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="date-box">
+                            <strong>12</strong>
+                            <span>MAR</span>
+                        </div>
+                        <div class="event-info">
+                            <strong>Treinamento Banco de Dados</strong>
+                            <span>08:00 – 18:00</span>
+                        </div>
+                        <span class="event-status open">Aberto</span>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="date-box">
+                            <strong>12</strong>
+                            <span>ABR</span>
+                        </div>
+                        <div class="event-info">
+                            <strong>Engenharia de Software</strong>
+                            <span>08:00 – 18:00</span>
+                        </div>
+                        <span class="event-status open">Aberto</span>
+                    </div>
+
+                </div>
+            </article>
+
+            <article class="panel summary-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Resumo da plataforma</h2>
+                        <p>Visão rápida da operação</p>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-indicator green-bg"></span>
+                    <div>
+                        <strong>Eventos abertos</strong>
+                        <small>Disponíveis para inscrição</small>
+                    </div>
+                    <b>8</b>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-indicator orange-bg"></span>
+                    <div>
+                        <strong>Eventos planejados</strong>
+                        <small>Aguardando abertura</small>
+                    </div>
+                    <b>3</b>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-indicator red-bg"></span>
+                    <div>
+                        <strong>Eventos encerrados</strong>
+                        <small>Inscrições finalizadas</small>
+                    </div>
+                    <b>1</b>
+                </div>
+
+                <a href="/docs" target="_blank" class="api-button">
+                    Acessar documentação da API ↗
+                </a>
+            </article>
+
+        </section>
+
+        <footer class="footer">
+            <span>EduConnect © 2026</span>
+            <span>Plataforma de gerenciamento de eventos acadêmicos</span>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
